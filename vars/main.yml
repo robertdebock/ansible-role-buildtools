@@ -20,6 +20,13 @@ _buildtools_packages:
     - perl-Digest-SHA
     - python3-devel
     - libffi-devel
+  Archlinux:
+    - base-devel
+    - bison
+    - libelf
+    - libffi
+    - openssl
+    - python
   Debian:
     - bison
     - build-essential
