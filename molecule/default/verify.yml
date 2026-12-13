@@ -2,7 +2,7 @@
 - name: Verify
   hosts: all
   become: false
-  gather_facts: false
+  gather_facts: true
 
   tasks:
     - name: Run gcc
@@ -13,9 +13,12 @@
       ansible.builtin.command:
         cmd: make --version
 
+    # On Arch Linux, shasum lives in a perl directory that is not in PATH.
     - name: Run shasum
       ansible.builtin.command:
         cmd: shasum --version
+      when:
+        - ansible_facts['os_family'] != "Archlinux"
 
     - name: Run bison
       ansible.builtin.command:
